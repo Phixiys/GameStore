@@ -1,6 +1,6 @@
 GET http://localhost:5193/games
 ###
-GET http://localhost:5193/games/4
+GET http://localhost:5193/games/1
 ###
 POST http://localhost:5193/games
 Content-Type: application/json
@@ -11,3 +11,13 @@ Content-Type: application/json
   "price": 59.99,
   "releaseDate": "2023-10-20"
 }
+###
+PUT http://localhost:5193/games/1
+Content-Type: application/json
+
+{
+    "name": "Street Fighter II Turbo",
+    "genre": "Fighting",
+    "price": 9.99,
+    "releaseDate": "1991-08-30"
+  }
