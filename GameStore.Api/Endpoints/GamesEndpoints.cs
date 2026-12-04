@@ -1,4 +1,7 @@
+using GameStore.Api.Data;
 using GameStore.Api.Dtos;
+using GameStore.Api.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameStore.Api.Endpoints;
 
@@ -27,18 +30,29 @@ public static class GamesEndpoints
       .WithName(GetGameEndpointName);
 
     // POST /games
-    group.MapPost("/", (CreateGameDto newGame) =>
+    group.MapPost("/", async (CreateGameDto newGame, GameStoreContext dbContext) =>
     {
-      GameDto game = new(
-        games.Count + 1,
-        newGame.Name,
-        newGame.Genre,
-        newGame.Price,
-        newGame.ReleaseDate
-      );
-      games.Add(game);
+      Game game = new()
+      {
+        Name = newGame.Name,
+        GenreId = newGame.GenreId,
+        Price = newGame.Price,
+        ReleaseDate = newGame.ReleaseDate
+      };
 
-      return Results.CreatedAtRoute(GetGameEndpointName, new { id = game.Id }, game);
+      dbContext.Games.Add(game);
+      await dbContext.SaveChangesAsync();
+
+      GameDetailsDto gameDto = new(
+          game.Id,
+          game.Name,
+          game.GenreId,
+          game.Price,
+          game.ReleaseDate
+      );
+
+
+      return Results.CreatedAtRoute(GetGameEndpointName, new { id = gameDto.Id }, gameDto);
     });
 
     // PUT /games/{id}
