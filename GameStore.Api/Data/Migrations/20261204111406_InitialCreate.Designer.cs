@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GameStore.Api.Data.Migrations;
 
 [DbContext(typeof(GameStoreContext))]
-[Migration("20261203142714_InitialCreate")]
-partial class _20261203142714_InitialCreate
+[Migration("20261204111406_InitialCreate")]
+partial class _20261204111406_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -31,6 +31,9 @@ partial class _20261203142714_InitialCreate
 
                 b.Property<string>("Name")
                     .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<decimal>("Price")
                     .HasColumnType("TEXT");
 
                 b.Property<DateOnly>("ReleaseDate")
@@ -55,7 +58,7 @@ partial class _20261203142714_InitialCreate
 
                 b.HasKey("Id");
 
-                b.ToTable("Genre");
+                b.ToTable("Genres");
             });
 
         modelBuilder.Entity("GameStore.Api.Models.Game", b =>

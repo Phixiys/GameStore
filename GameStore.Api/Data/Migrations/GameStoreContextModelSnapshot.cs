@@ -15,7 +15,7 @@ partial class GameStoreContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261203142714_InitialCreate";
+    public override string LastMigrationId => "20261204111406_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -33,6 +33,9 @@ partial class GameStoreContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<decimal>("Price")
                     .HasColumnType("TEXT");
 
                 b.Property<DateOnly>("ReleaseDate")
@@ -57,7 +60,7 @@ partial class GameStoreContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.ToTable("Genre");
+                b.ToTable("Genres");
             });
 
         modelBuilder.Entity("GameStore.Api.Models.Game", b =>

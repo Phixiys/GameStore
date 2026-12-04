@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace GameStore.Api.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261203142714_InitialCreate : Migration
+public partial class _20261204111406_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.CreateTable(
-            name: "Genre",
+            name: "Genres",
             columns: table => new
             {
                 Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -21,7 +21,7 @@ public partial class _20261203142714_InitialCreate : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_Genre", x => x.Id);
+                table.PrimaryKey("PK_Genres", x => x.Id);
             });
 
         migrationBuilder.CreateTable(
@@ -32,15 +32,16 @@ public partial class _20261203142714_InitialCreate : Migration
                     .Annotation("Sqlite:Autoincrement", true),
                 Name = table.Column<string>(type: "TEXT", nullable: false),
                 GenreId = table.Column<int>(type: "INTEGER", nullable: false),
+                Price = table.Column<decimal>(type: "TEXT", nullable: false),
                 ReleaseDate = table.Column<DateOnly>(type: "TEXT", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("PK_Games", x => x.Id);
                 table.ForeignKey(
-                    name: "FK_Games_Genre_GenreId",
+                    name: "FK_Games_Genres_GenreId",
                     column: x => x.GenreId,
-                    principalTable: "Genre",
+                    principalTable: "Genres",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             });
@@ -58,6 +59,6 @@ public partial class _20261203142714_InitialCreate : Migration
             name: "Games");
 
         migrationBuilder.DropTable(
-            name: "Genre");
+            name: "Genres");
     }
 }
