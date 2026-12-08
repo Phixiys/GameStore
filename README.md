@@ -5,7 +5,7 @@ A full-stack game catalog application built with ASP.NET Core 11 and React + Typ
 ## Overview
 
 GameStore is a web application that allows users to manage a catalog of video games. The project consists of:
-- **Backend API**: ASP.NET Core 10 REST API with Entity Framework Core
+- **Backend API**: ASP.NET Core 11 REST API with Entity Framework Core
 - **Frontend**: React 19 with TypeScript, React Router, and Bootstrap
 - **Database**: SQLite for local development
 
